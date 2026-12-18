@@ -1,0 +1,16 @@
+export const functions = [
+  { id: 'marriage', name: 'Marriage', tamil: 'திருமணம்', emoji: '💍', theme: 'traditional',
+    desc: 'Full wedding planning from muhurtham to reception.' },
+  { id: 'ear-piercing', name: 'Ear Piercing', tamil: 'காது குத்து', emoji: '✨', theme: 'floral',
+    desc: 'A traditional Kaadhu Kuthu ceremony with family gathering.' },
+  { id: 'seemantham', name: 'Seemantham', tamil: 'வளைகாப்பு', emoji: '🌸', theme: 'floral',
+    desc: 'Baby shower celebration with bangles and blessings.' },
+  { id: 'puberty', name: 'Puberty Function', tamil: 'மஞ்சள் நீராட்டு விழா', emoji: '🌼', theme: 'traditional',
+    desc: 'Manjal Neerattu Vizha with decor, food and ceremony.' },
+  { id: 'naming', name: 'Naming Ceremony', tamil: 'பெயர் சூட்டு விழா', emoji: '👶', theme: 'modern',
+    desc: 'Cradle ceremony and naming celebration.' },
+  { id: 'housewarming', name: 'Housewarming', tamil: 'கிரகப்பிரவேசம்', emoji: '🏠', theme: 'traditional',
+    desc: 'Griha Pravesam with pooja, food and guests.' },
+  { id: 'birthday', name: 'Birthday', tamil: 'பிறந்தநாள்', emoji: '🎂', theme: 'modern',
+    desc: 'Birthday parties with themed decor and catering.' },
+]

@@ -1,0 +1,16 @@
+export const slides = [
+  { id: 'marriage', word: 'Marriage', tamil: 'திருமணம்', img: '/images/bg/marriage.jpg',
+    tint: 'linear-gradient(135deg,#3a0716 0%,#8a1239 55%,#d4a017 140%)' },
+  { id: 'ear-piercing', word: 'Ear Piercing', tamil: 'காது குத்து', img: '/images/bg/ear-piercing.jpg',
+    tint: 'linear-gradient(135deg,#2a0510 0%,#7a0c2e 50%,#f2a900 150%)' },
+  { id: 'seemantham', word: 'Seemantham', tamil: 'வளைகாப்பு', img: '/images/bg/seemantham.jpg',
+    tint: 'linear-gradient(135deg,#3a0716 0%,#a3123f 55%,#1f6b3a 150%)' },
+  { id: 'puberty', word: 'Puberty Function', tamil: 'மஞ்சள் நீராட்டு விழா', img: '/images/bg/puberty.jpg',
+    tint: 'linear-gradient(135deg,#4f061d 0%,#8a1239 50%,#f2a900 150%)' },
+  { id: 'naming', word: 'Naming Ceremony', tamil: 'பெயர் சூட்டு விழா', img: '/images/bg/naming.jpg',
+    tint: 'linear-gradient(135deg,#2a0510 0%,#6e0b27 55%,#d4a017 150%)' },
+  { id: 'housewarming', word: 'Housewarming', tamil: 'கிரகப்பிரவேசம்', img: '/images/bg/housewarming.jpg',
+    tint: 'linear-gradient(135deg,#3a0716 0%,#7a0c2e 50%,#1f6b3a 150%)' },
+  { id: 'birthday', word: 'Birthday', tamil: 'பிறந்தநாள்', img: '/images/bg/birthday.jpg',
+    tint: 'linear-gradient(135deg,#4f061d 0%,#a3123f 55%,#f2a900 150%)' },
+]

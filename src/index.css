@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #7a0c2e;
+  --color-maroon-dark: #4f061d;
+  --color-gold: #d4a017;
+  --color-cream: #fff4e0;
+  --color-leaf: #1f6b3a;
+  --color-turmeric: #f2a900;
+  --font-display: "Cinzel", serif;
+  --font-body: "Poppins", sans-serif;
+  --font-tamil: "Noto Serif Tamil", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: #2b1a14;
+}
+
+.gold-border {
+  border: 2px solid var(--color-gold);
+  box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.15);
+}
+.kolam-bg {
+  background-image: radial-gradient(circle, rgba(212, 160, 23, 0.35) 1.5px, transparent 1.6px);
+  background-size: 28px 28px;
+}       
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 224, 140, 0.55), transparent);
+  transform: skewX(-20deg);
+  animation: shine 3.5s ease-in-out infinite;
+}
+@keyframes shine {
+  0%, 60% { left: -60%; }
+  100% { left: 140%; }
+}

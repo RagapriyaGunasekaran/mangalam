@@ -1,0 +1,94 @@
+/* ===== Invitation book ===== */
+@property --c-cover  { syntax: '<color>'; inherits: true; initial-value: #6e0b27; }
+@property --c-cover2 { syntax: '<color>'; inherits: true; initial-value: #3d0416; }
+@property --c-page   { syntax: '<color>'; inherits: true; initial-value: #fbf1dc; }
+@property --c-page2  { syntax: '<color>'; inherits: true; initial-value: #f1dfb8; }
+@property --c-ink    { syntax: '<color>'; inherits: true; initial-value: #5a0f27; }
+@property --c-soft   { syntax: '<color>'; inherits: true; initial-value: #8b5a4a; }
+@property --c-accent { syntax: '<color>'; inherits: true; initial-value: #b8860b; }
+@property --c-accent2 { syntax: '<color>'; inherits: true; initial-value: #8f1233; }
+@property --c-flower { syntax: '<color>'; inherits: true; initial-value: #f08a0c; }
+@property --foil-a   { syntax: '<color>'; inherits: true; initial-value: #8a6a12; }
+@property --foil-b   { syntax: '<color>'; inherits: true; initial-value: #d9a62e; }
+@property --foil-c   { syntax: '<color>'; inherits: true; initial-value: #fff1b5; }
+
+.card-root {
+  transition: --c-cover 0.8s ease, --c-cover2 0.8s ease, --c-page 0.8s ease, --c-page2 0.8s ease,
+    --c-ink 0.8s ease, --c-soft 0.8s ease, --c-accent 0.8s ease, --c-accent2 0.8s ease,
+    --c-flower 0.8s ease, --foil-a 0.8s ease, --foil-b 0.8s ease, --foil-c 0.8s ease;
+}
+
+.f-display { font-family: var(--f-display), serif; }
+.f-body { font-family: var(--f-body), serif; }
+.f-script { font-family: var(--f-script), cursive; }
+.f-tamil { font-family: var(--f-tamil), 'Noto Serif Tamil', serif; }
+
+/* gold foil: text and masked artwork */
+.foil,
+.foil-art {
+  background-image: linear-gradient(
+    115deg,
+    var(--foil-a) 0%, var(--foil-b) 18%, var(--foil-c) 34%, var(--foil-b) 48%,
+    var(--foil-a) 64%, var(--foil-c) 80%, var(--foil-b) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 0% 0;
+}
+.foil {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.card-root.shine .foil,
+.card-root.shine .foil-art {
+  animation: foilMove 7s linear infinite;
+}
+@keyframes foilMove {
+  from { background-position: 0% 0; }
+  to { background-position: 260% 0; }
+}
+
+/* paper grain */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* small motions */
+.flicker { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.6s ease-in-out infinite; }
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(0.92, 1.14); }
+  60% { transform: scale(1.06, 0.95); }
+}
+.swing { transform-box: fill-box; transform-origin: 50% 0%; animation: swing 2.6s ease-in-out infinite; }
+@keyframes swing {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+.kolam-spin { transform-origin: center; animation: spin 90s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hint-pulse { animation: hint 2.2s ease-in-out infinite; }
+@keyframes hint {
+  0%, 100% { opacity: 0.55; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* paper-turn page transition */
+.paper-sheet {
+  background:
+    radial-gradient(120% 90% at 30% 20%, #fff8e6, #f3e3bf 70%),
+    #f3e3bf;
+  box-shadow: inset -40px 0 70px rgba(90, 50, 10, 0.28), inset 3px 0 0 rgba(184, 134, 11, 0.6);
+  backface-visibility: hidden;
+}
+
+/* keep the hanging toran from jumping while its parent flips */
+.book-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
