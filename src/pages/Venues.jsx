@@ -247,7 +247,7 @@ export default function Venues() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-b from-cream to-[#f7e2b8] py-10">
+      <section className="overflow-x-hidden bg-gradient-to-b from-cream to-[#f7e2b8] py-10">
         <div className="mx-auto max-w-7xl px-4">
           {!current ? (
             <div className="rounded-3xl bg-white p-12 text-center gold-border">
@@ -264,7 +264,7 @@ export default function Venues() {
           ) : (
             <div className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
               {/* ---------- showcase ---------- */}
-              <div className="lg:sticky lg:top-24 lg:self-start">
+              <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
                 <div className="relative h-[420px] overflow-hidden rounded-3xl border-2 border-gold/60 bg-maroon-dark shadow-2xl shadow-maroon/30 md:h-[560px]">
                   <AnimatePresence initial={false}>
                     <Doors key={current.id} id={current.id} name={current.name} />
@@ -339,7 +339,7 @@ export default function Venues() {
               </div>
 
               {/* ---------- details + date ---------- */}
-              <div className="rounded-3xl bg-white p-6 gold-border">
+              <div className="min-w-0 rounded-3xl bg-white p-6 gold-border">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.id}
